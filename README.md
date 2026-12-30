@@ -1,50 +1,65 @@
-# Welcome to your React Native BoilerPlate
+# React Native Boilerplate
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A minimal starting point for Expo apps, with TypeScript, routing, Tailwind styling and a folder structure already set up.
+
+## What's set up
+
+- React Native 0.81 and Expo SDK 54
+- TypeScript in strict mode, with import aliases
+- Expo Router for file-based navigation
+- NativeWind for Tailwind CSS styling
+- ESLint with Expo's rules
+- Axios and Zustand installed, ready for API calls and state
+
+This is a base version. The files in `src/` are empty placeholders that show where code should go, so there are no ready-made components yet.
 
 ## Get started
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+You need Node.js.
 
 ```bash
-npm run reset-project
+git clone https://github.com/Sujit-Thapa/React-Native-Boilerplate-Base-Version.git my-app
+cd my-app
+npm ci
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Before you build your own app from it:
 
-## Learn more
+- Change `name`, `slug` and `scheme` in `app.json`.
+- Add your app icon and splash images to `assets/images/`, using the file names in `app.json`. They aren't included, so Expo shows a missing icon warning until you do.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Project structure
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```text
+app/              Screens and navigation
+src/
+  components/     Shared UI components
+  constants/      Colours and themes
+  hooks/          Custom hooks
+  services/       API and storage
+  store/          App state
+  types/          Shared types
+  utils/          Helpers and validation
+```
 
-## Join the community
+## Import aliases
 
-Join our community of developers creating universal apps.
+| Alias | Folder |
+| --- | --- |
+| `@/` | `src/` |
+| `@components/` | `src/components/` |
+| `@constants/` | `src/constants/` |
+| `@hooks/` | `src/hooks/` |
+| `@services/` | `src/services/` |
+| `@utils/` | `src/utils/` |
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm start` | Start the development server |
+| `npm run ios` | Open in the iOS simulator |
+| `npm run android` | Open in an Android emulator |
+| `npm run web` | Open in a browser |
+| `npm run lint` | Check the code with ESLint |
